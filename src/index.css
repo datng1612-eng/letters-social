@@ -1,4 +1,4 @@
-* { box-sizing: border-box; }
+﻿* { box-sizing: border-box; }
 body { margin: 0; background: #f1f5f9; color: #1e293b; font-family: Arial, sans-serif; }
 .header { background: #2563eb; color: white; text-align: center; padding: 22px; }
 .header h1 { margin: 0 0 8px; }
@@ -8,6 +8,11 @@ body { margin: 0; background: #f1f5f9; color: #1e293b; font-family: Arial, sans-
 .post-card { background: white; border-radius: 12px; padding: 18px; margin: 14px 0; box-shadow: 0 2px 8px #0001; }
 .post-meta, .post-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .post-meta span { color: #64748b; font-size: 13px; }
+.create-post-form { display: grid; gap: 10px; }
+.create-post-form h2 { margin: 0 0 4px; font-size: 1.1rem; }
+.create-post-form input,
+.create-post-form textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+.topic-badge { display: inline-block; margin-left: 8px; padding: 2px 8px; background: #dbeafe; color: #1d4ed8; border-radius: 999px; font-size: 12px; }
 button { background: #2563eb; color: white; border: 0; border-radius: 8px; padding: 10px 15px; cursor: pointer; }
 button:hover { background: #1d4ed8; }
 .footer { text-align: center; padding: 20px; background: #e2e8f0; }

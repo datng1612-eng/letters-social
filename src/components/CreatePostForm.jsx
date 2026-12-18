@@ -1,22 +1,51 @@
-function PostCard({ post, onLike }) {
-  console.log("Render PostCard:", post.id);
+﻿import { useState } from "react";
+
+function CreatePostForm({ onAddPost }) {
+  const [author, setAuthor] = useState("");
+  const [topic, setTopic] = useState("");
+  const [content, setContent] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const trimmedAuthor = author.trim();
+    const trimmedContent = content.trim();
+    if (!trimmedAuthor || !trimmedContent) return;
+
+    onAddPost({
+      author: trimmedAuthor,
+      topic: topic.trim(),
+      content: trimmedContent,
+    });
+
+    setAuthor("");
+    setTopic("");
+    setContent("");
+  }
 
   return (
-    <article className="post-card">
-      <div className="post-meta">
-        <div>
-          <strong>{post.author}</strong>
-          {post.topic && <span className="topic-badge">{post.topic}</span>}
-        </div>
-        <span>{post.time}</span>
-      </div>
-      <p>{post.content}</p>
-      <div className="post-actions">
-        <span>{post.likes} lượt thích</span>
-        <button onClick={() => onLike(post.id)}>Thích</button>
-      </div>
-    </article>
+    <form className="post-card create-post-form" onSubmit={handleSubmit}>
+      <h2>Tạo bài viết mới</h2>
+      <input
+        type="text"
+        placeholder="Tên của bạn"
+        value={author}
+        onChange={(e) => setAuthor(e.target.value)}
+      />
+      <input
+        type="text"
+        placeholder="Chủ đề (tuỳ chọn)"
+        value={topic}
+        onChange={(e) => setTopic(e.target.value)}
+      />
+      <textarea
+        placeholder="Bạn đang nghĩ gì?"
+        value={content}
+        onChange={(e) => setContent(e.target.value)}
+        rows={3}
+      />
+      <button type="submit">Đăng bài</button>
+    </form>
   );
 }
 
-export default PostCard;
+export default CreatePostForm;

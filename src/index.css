@@ -16,3 +16,9 @@ body { margin: 0; background: #f1f5f9; color: #1e293b; font-family: Arial, sans-
 button { background: #2563eb; color: white; border: 0; border-radius: 8px; padding: 10px 15px; cursor: pointer; }
 button:hover { background: #1d4ed8; }
 .footer { text-align: center; padding: 20px; background: #e2e8f0; }
+.empty-feed { padding: 22px; border-radius: 10px; background: #eef7ff; color: #15527b; }
+.post-card button { margin: 6px 8px 6px 0; cursor: pointer; }
+select { padding: 8px; border-radius: 6px; margin: 8px; }
+.feed-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.feed-controls label { display: inline-flex; align-items: center; gap: 6px; }
+.feed-count { color: #64748b; font-size: 14px; }

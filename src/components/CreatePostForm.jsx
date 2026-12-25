@@ -5,21 +5,30 @@ function CreatePostForm({ onAddPost }) {
   const [topic, setTopic] = useState("");
   const [content, setContent] = useState("");
 
-  function handleSubmit(e) {
+  function sanitizeText(value) {
+    return value.replace(/<[^>]*>/g, "").trim();
+  }
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    const trimmedAuthor = author.trim();
-    const trimmedContent = content.trim();
-    if (!trimmedAuthor || !trimmedContent) return;
+    const cleanAuthor = sanitizeText(author);
+    const cleanTopic = sanitizeText(topic);
+    const cleanContent = sanitizeText(content);
+    if (!cleanAuthor || !cleanContent) return;
 
-    onAddPost({
-      author: trimmedAuthor,
-      topic: topic.trim(),
-      content: trimmedContent,
-    });
+    try {
+      await onAddPost({
+        author: cleanAuthor,
+        topic: cleanTopic,
+        content: cleanContent
+      });
 
-    setAuthor("");
-    setTopic("");
-    setContent("");
+      setAuthor("");
+      setTopic("");
+      setContent("");
+    } catch {
+      return;
+    }
   }
 
   return (
